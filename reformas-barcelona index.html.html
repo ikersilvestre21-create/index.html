@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>REFORMAS NOVA · Barcelona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --concrete: #1c1c1c;
+      --dark: #111111;
+      --darker: #0a0a0a;
+      --stone: #2e2e2e;
+      --sand: #c8b89a;
+      --orange: #e05c2a;
+      --orange-dark: #b84520;
+      --light: #f0ece4;
+      --mid: #888880;
+      --font-display: 'DM Serif Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--dark);
+      color: var(--light);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 5vw;
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,184,154,0.1);
+    }
+    .nav-logo {
+      display: flex; align-items: baseline; gap: .6rem;
+    }
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--light);
+      letter-spacing: 0.05em;
+    }
+    .nav-logo-badge {
+      font-family: var(--font-body);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1px solid var(--orange);
+      padding: .2rem .5rem;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(240,236,228,0.5);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta-link {
+      background: var(--orange) !important;
+      color: var(--dark) !important;
+      padding: .6rem 1.3rem;
+      font-weight: 700 !important;
+    }
+    .nav-cta-link:hover { background: var(--orange-dark) !important; color: white !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 8vw 7rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: var(--darker);
+      overflow: hidden;
+    }
+    /* Architectural grid pattern */
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,184,154,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,184,154,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60%;
+      background: linear-gradient(to top, var(--darker) 40%, transparent);
+    }
+    /* Big number watermark */
+    .hero-year {
+      position: absolute;
+      right: -2vw; top: 50%;
+      transform: translateY(-60%);
+      font-family: var(--font-display);
+      font-size: 28vw;
+      color: rgba(200,184,154,0.04);
+      line-height: 1;
+      z-index: 1;
+      pointer-events: none;
+      letter-spacing: -0.05em;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-tag-row {
+      display: flex; gap: 1rem; align-items: center;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-tag-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1px solid var(--orange);
+      padding: .4rem 1rem;
+    }
+    .hero-tag-line {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    h1.hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 11rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+      animation: fadeUp .8s .1s ease both;
+    }
+    h1.hero-title em {
+      font-style: italic;
+      color: var(--orange);
+    }
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 3rem;
+      animation: fadeUp .8s .2s ease both;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(240,236,228,0.55);
+      max-width: 380px;
+    }
+    .hero-right-group { display: flex; flex-direction: column; align-items: flex-end; gap: 2rem; }
+    .hero-stats { display: flex; gap: 3rem; }
+    .hstat-num {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .hstat-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: .3rem;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 1rem;
+      background: var(--orange);
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1.1rem 2.2rem;
+      transition: background .2s, transform .15s;
+      border: none; cursor: pointer;
+    }
+    .hero-cta:hover { background: var(--orange-dark); color: white; transform: translateY(-2px); }
+
+    /* ── STRIP ── */
+    .strip {
+      border-top: 1px solid rgba(200,184,154,0.12);
+      border-bottom: 1px solid rgba(200,184,154,0.12);
+      padding: 1.1rem 0; overflow: hidden;
+      background: var(--concrete);
+    }
+    .strip-inner {
+      display: flex; gap: 5rem;
+      animation: scroll-l 25s linear infinite;
+      width: max-content;
+    }
+    .strip-item {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,236,228,0.35);
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .strip-item::before { content: '▶'; font-size: 0.45rem; color: var(--orange); }
+
+    /* ── SERVICIOS ── */
+    .servicios {
+      padding: 9rem 8vw;
+    }
+    .sec-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 5rem;
+    }
+    .sec-label {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 1rem;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.5vw, 5.5rem);
+      line-height: 0.92;
+    }
+    .sec-title em { font-style: italic; color: var(--orange); }
+    .sec-sub {
+      font-size: 0.88rem; font-weight: 300;
+      line-height: 1.75; color: var(--mid);
+      max-width: 300px; text-align: right;
+    }
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(200,184,154,0.08);
+    }
+    .srv-card {
+      background: var(--concrete);
+      padding: 2.8rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+    .srv-card:hover { background: var(--stone); }
+    .srv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s ease;
+    }
+    .srv-card:hover::before { transform: scaleX(1); }
+    .srv-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: rgba(200,184,154,0.1);
+      line-height: 1;
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+    }
+    .srv-icon { font-size: 1.8rem; margin-bottom: 1.5rem; display: block; }
+    .srv-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin-bottom: .8rem;
+      line-height: 1.2;
+    }
+    .srv-desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--mid);
+    }
+    .srv-desde {
+      margin-top: 1.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── PROCESO ── */
+    .proceso {
+      background: var(--concrete);
+      padding: 9rem 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+    .proceso::after {
+      content: 'NOVA';
+      position: absolute;
+      left: -2rem; bottom: -2rem;
+      font-family: var(--font-display);
+      font-size: 20vw;
+      color: rgba(200,184,154,0.03);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .proceso-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3rem;
+      margin-top: 5rem;
+    }
+    .proc-step {
+      position: relative;
+    }
+    .proc-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      top: .8rem; right: -1.5rem;
+      color: rgba(224,92,42,0.3);
+      font-size: 1.2rem;
+    }
+    .proc-icon {
+      width: 50px; height: 50px;
+      border: 1px solid rgba(224,92,42,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      transition: border-color .2s, background .2s;
+    }
+    .proc-step:hover .proc-icon { border-color: var(--orange); background: rgba(224,92,42,0.1); }
+    .proc-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: .7rem;
+    }
+    .proc-desc {
+      font-size: 0.83rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--mid);
+    }
+
+    /* ── PROYECTOS / ANTES-DESPUES ── */
+    .proyectos {
+      padding: 9rem 8vw;
+    }
+    .proy-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5px;
+      background: rgba(200,184,154,0.08);
+      margin-top: 4rem;
+    }
+    .proy-card {
+      background: var(--concrete);
+      padding: 3rem 2.5rem;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+    .proy-card:hover { background: var(--stone); }
+    .proy-card.big { grid-row: span 2; min-height: 440px; }
+    .proy-card::before {
+      content: attr(data-icon);
+      position: absolute;
+      top: 2rem; left: 2.5rem;
+      font-size: 2.5rem;
+      opacity: 0.5;
+    }
+    .proy-type {
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: .5rem;
+    }
+    .proy-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      line-height: 1.2;
+    }
+    .proy-meta { font-size: 0.78rem; color: var(--mid); margin-top: .5rem; }
+
+    /* ── TESTIMONIOS ── */
+    .testimonios {
+      background: var(--stone);
+      padding: 9rem 8vw;
+    }
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(200,184,154,0.08);
+      margin-top: 4rem;
+    }
+    .test-card {
+      background: var(--concrete);
+      padding: 2.8rem;
+      transition: background .3s;
+    }
+    .test-card:hover { background: var(--dark); }
+    .test-stars { color: var(--orange); font-size: 0.8rem; letter-spacing: .1rem; margin-bottom: 1.2rem; }
+    .test-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      color: rgba(240,236,228,0.85);
+    }
+    .test-author { display: flex; align-items: center; gap: 1rem; }
+    .test-av {
+      width: 40px; height: 40px;
+      background: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .85rem;
+      color: var(--dark); flex-shrink: 0;
+    }
+    .test-name { font-size: 0.8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .test-meta { font-size: 0.72rem; color: var(--mid); margin-top: .2rem; }
+
+    /* ── PRESUPUESTO ── */
+    .presupuesto {
+      padding: 9rem 8vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8vw;
+      align-items: start;
+    }
+    .pres-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.5vw, 5.5rem);
+      line-height: 0.92;
+      margin-bottom: 1.5rem;
+    }
+    .pres-title em { font-style: italic; color: var(--orange); }
+    .pres-desc {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--mid);
+      margin-bottom: 3rem;
+    }
+    .pres-info { display: flex; flex-direction: column; gap: 1.2rem; }
+    .pres-row {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(200,184,154,0.1);
+    }
+    .pres-ico { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+    .pres-label { font-size: 0.78rem; font-weight: 300; color: var(--mid); }
+    .pres-label strong { display: block; color: var(--light); font-weight: 500; margin-bottom: .2rem; font-size: .85rem; }
+
+    .form-wrap { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .fg { display: flex; flex-direction: column; gap: .5rem; }
+    .flabel {
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--mid);
+    }
+    .finput, .fselect, .ftextarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,184,154,0.15);
+      color: var(--light);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      padding: .85rem 1rem;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      appearance: none;
+    }
+    .finput::placeholder, .ftextarea::placeholder { color: rgba(240,236,228,0.2); }
+    .finput:focus, .fselect:focus, .ftextarea:focus { border-color: var(--orange); background: rgba(224,92,42,0.05); }
+    .ftextarea { resize: vertical; min-height: 100px; }
+    .fsubmit {
+      background: var(--orange); color: var(--dark);
+      border: none; cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 1.15rem 2.5rem;
+      align-self: flex-start;
+      transition: background .2s, transform .15s;
+    }
+    .fsubmit:hover { background: var(--orange-dark); color: white; transform: translateY(-1px); }
+    .fnote { font-size: 0.72rem; color: rgba(200,184,154,0.3); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(200,184,154,0.08);
+      padding: 3rem 8vw;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: rgba(240,236,228,0.6);
+      letter-spacing: .05em;
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-mid { font-size: 0.72rem; font-weight: 300; color: rgba(240,236,228,0.25); line-height: 1.8; text-align: center; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.65rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(240,236,228,0.2); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.85);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--concrete);
+      border: 1px solid rgba(224,92,42,0.3);
+      padding: 4rem;
+      max-width: 440px; width: 90%;
+      text-align: center;
+      transform: translateY(16px); transition: transform .3s;
+    }
+    .modal-overlay.active .modal-box { transform: translateY(0); }
+    .modal-ic { font-size: 2.5rem; margin-bottom: 1.5rem; }
+    .modal-t { font-family: var(--font-display); font-size: 2rem; margin-bottom: 1rem; }
+    .modal-t em { font-style: italic; color: var(--orange); }
+    .modal-p { font-size: 0.88rem; font-weight: 300; line-height: 1.8; color: var(--mid); margin-bottom: 2rem; }
+    .modal-btn {
+      background: var(--orange); color: var(--dark);
+      border: none; cursor: pointer;
+      font-family: var(--font-body); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: .9rem 2rem; transition: background .2s;
+    }
+    .modal-btn:hover { background: var(--orange-dark); color: white; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scroll-l {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 900px) {
+      h1.hero-title { font-size: clamp(3rem, 14vw, 6rem); }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-right-group { align-items: flex-start; }
+      .srv-grid { grid-template-columns: 1fr; }
+      .proceso-grid { grid-template-columns: 1fr 1fr; }
+      .proy-grid { grid-template-columns: 1fr; }
+      .proy-card.big { grid-row: auto; }
+      .test-grid { grid-template-columns: 1fr; }
+      .presupuesto { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      nav .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-text">Reformas Nova</span>
+    <span class="nav-logo-badge">BCN</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#presupuesto" class="nav-cta-link">Presupuesto gratis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-year">2008</div>
+  <div class="hero-content">
+    <div class="hero-tag-row">
+      <span class="hero-tag-pill">Barcelona · Reformas Integrales</span>
+      <span class="hero-tag-line">Desde 2008 transformando espacios</span>
+    </div>
+    <h1 class="hero-title">
+      Tu espacio,<br><em>reinventado</em>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        Reformas integrales en Barcelona con diseño, calidad y plazos reales. Tu proyecto en manos de profesionales que cumplen lo que prometen.
+      </p>
+      <div class="hero-right-group">
+        <div class="hero-stats">
+          <div>
+            <div class="hstat-num">350+</div>
+            <div class="hstat-label">Proyectos</div>
+          </div>
+          <div>
+            <div class="hstat-num">16</div>
+            <div class="hstat-label">Años exp.</div>
+          </div>
+          <div>
+            <div class="hstat-num">100%</div>
+            <div class="hstat-label">En plazo</div>
+          </div>
+        </div>
+        <a href="#presupuesto" class="hero-cta">
+          Pedir presupuesto gratis
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">Reformas de Pisos</span>
+    <span class="strip-item">Baños & Cocinas</span>
+    <span class="strip-item">Locales Comerciales</span>
+    <span class="strip-item">Oficinas</span>
+    <span class="strip-item">Instalaciones</span>
+    <span class="strip-item">Arquitectura Interior</span>
+    <span class="strip-item">Certificado Energético</span>
+    <span class="strip-item">Reformas de Pisos</span>
+    <span class="strip-item">Baños & Cocinas</span>
+    <span class="strip-item">Locales Comerciales</span>
+    <span class="strip-item">Oficinas</span>
+    <span class="strip-item">Instalaciones</span>
+    <span class="strip-item">Arquitectura Interior</span>
+    <span class="strip-item">Certificado Energético</span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="sec-row">
+    <div>
+      <p class="sec-label">Lo que hacemos</p>
+      <h2 class="sec-title">Servicios <em>integrales</em></h2>
+    </div>
+    <p class="sec-sub">De la idea al resultado final. Gestionamos todo para que tú no tengas que preocuparte de nada.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card">
+      <span class="srv-num">01</span>
+      <span class="srv-icon">🏠</span>
+      <h3 class="srv-name">Reforma integral de piso</h3>
+      <p class="srv-desc">Transformamos tu vivienda de arriba abajo: distribución, acabados, instalaciones y decoración. Proyecto llave en mano.</p>
+      <p class="srv-desde">Desde 500€/m²</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-num">02</span>
+      <span class="srv-icon">🚿</span>
+      <h3 class="srv-name">Baños de diseño</h3>
+      <p class="srv-desc">Renovación completa del baño en 7–10 días. Plomería, alicatado, sanitarios y muebles a medida con la mejor relación calidad-precio.</p>
+      <p class="srv-desde">Desde 3.500€</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-num">03</span>
+      <span class="srv-icon">🍳</span>
+      <h3 class="srv-name">Cocinas a medida</h3>
+      <p class="srv-desc">Cocinas funcionales y modernas. Diseño personalizado, instalación de electrodomésticos, fontanería y electricidad incluidos.</p>
+      <p class="srv-desde">Desde 5.000€</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-num">04</span>
+      <span class="srv-icon">🏢</span>
+      <h3 class="srv-name">Locales comerciales</h3>
+      <p class="srv-desc">Reformamos tu local para que impacte desde el primer segundo. Velocidad de ejecución para que pierdas el mínimo tiempo de negocio.</p>
+      <p class="srv-desde">Desde 400€/m²</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-num">05</span>
+      <span class="srv-icon">💼</span>
+      <h3 class="srv-name">Oficinas & espacios de trabajo</h3>
+      <p class="srv-desc">Diseño de espacios que potencian la productividad. Instalaciones técnicas, acústica, iluminación y mobiliario de contrato.</p>
+      <p class="srv-desde">Desde 350€/m²</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-num">06</span>
+      <span class="srv-icon">⚡</span>
+      <h3 class="srv-name">Instalaciones & eficiencia</h3>
+      <p class="srv-desc">Electricidad, fontanería, climatización y certificado energético. Todo en regla, con garantía y conforme a normativa vigente.</p>
+      <p class="srv-desde">Presupuesto a medida</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <p class="sec-label">Cómo trabajamos</p>
+  <h2 class="sec-title" style="font-family:var(--font-display);font-size:clamp(2.5rem,4.5vw,5.5rem);line-height:.92">Sin sorpresas,<br>sin <em>excusas</em></h2>
+  <div class="proceso-grid">
+    <div class="proc-step">
+      <div class="proc-icon">📋</div>
+      <h3 class="proc-title">Visita y presupuesto</h3>
+      <p class="proc-desc">Visitamos el espacio, tomamos medidas y entregamos presupuesto detallado en 48 horas. Sin letra pequeña.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-icon">✏️</div>
+      <h3 class="proc-title">Diseño y planificación</h3>
+      <p class="proc-desc">Nuestro equipo de diseño crea los planos y te presenta renders 3D antes de empezar ningún trabajo.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-icon">🔨</div>
+      <h3 class="proc-title">Ejecución en plazo</h3>
+      <p class="proc-desc">Coordinamos todos los gremios, supervisamos cada fase y te informamos cada semana del avance real de la obra.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-icon">🏆</div>
+      <h3 class="proc-title">Entrega y garantía</h3>
+      <p class="proc-desc">Entregamos llave en mano con acta de recepción y garantía de 2 años en todos los trabajos ejecutados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="proyectos" id="proyectos">
+  <p class="sec-label">Proyectos recientes</p>
+  <h2 class="sec-title" style="font-family:var(--font-display);font-size:clamp(2.5rem,4.5vw,5.5rem);line-height:.92;margin-bottom:0">Espacios que<br><em>transformamos</em></h2>
+  <div class="proy-grid">
+    <div class="proy-card big" data-icon="🏠">
+      <p class="proy-type">Reforma Integral</p>
+      <h3 class="proy-name">Piso 120m² · Eixample</h3>
+      <p class="proy-meta">4 habitaciones · 2 baños · Cocina abierta · 8 semanas</p>
+    </div>
+    <div class="proy-card" data-icon="🚿">
+      <p class="proy-type">Baño de Diseño</p>
+      <h3 class="proy-name">Baño principal · Gràcia</h3>
+      <p class="proy-meta">10 días · Microcemento + bañera exenta</p>
+    </div>
+    <div class="proy-card" data-icon="🍳">
+      <p class="proy-type">Cocina a Medida</p>
+      <h3 class="proy-name">Cocina abierta · Sarrià</h3>
+      <p class="proy-meta">Isla central · Silestone · 3 semanas</p>
+    </div>
+    <div class="proy-card" data-icon="🏢">
+      <p class="proy-type">Local Comercial</p>
+      <h3 class="proy-name">Restaurante 80m² · Barceloneta</h3>
+      <p class="proy-meta">Diseño industrial · 6 semanas llave en mano</p>
+    </div>
+    <div class="proy-card" data-icon="💼">
+      <p class="proy-type">Oficina</p>
+      <h3 class="proy-name">Coworking 200m² · 22@</h3>
+      <p class="proy-meta">30 puestos · Salas reunión · 10 semanas</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios" id="testimonios">
+  <p class="sec-label">Clientes que nos recomiendan</p>
+  <h2 class="sec-title" style="font-family:var(--font-display);font-size:clamp(2.5rem,4.5vw,5.5rem);line-height:.92">Lo dicen <em>ellos</em></h2>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Reforma integral de mi piso en 8 semanas, tal como prometieron. Presupuesto cerrado desde el día uno, sin sorpresas al final. Trabajo impecable."</p>
+      <div class="test-author">
+        <div class="test-av">PV</div>
+        <div>
+          <div class="test-name">Pere Vallès</div>
+          <div class="test-meta">Reforma integral · Eixample</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Reformaron mi local en tiempo récord. Minimizaron el cierre al máximo y el resultado es exactamente lo que teníamos en el render. Increíbles."</p>
+      <div class="test-author">
+        <div class="test-av">NN</div>
+        <div>
+          <div class="test-name">Núria Nadal</div>
+          <div class="test-meta">Local comercial · Gràcia</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"La cocina y el baño de mi piso han quedado de revista. El equipo es muy profesional, limpio y respetuoso. Ya les he recomendado a tres amigos."</p>
+      <div class="test-author">
+        <div class="test-av">JF</div>
+        <div>
+          <div class="test-name">Júlia Ferrer</div>
+          <div class="test-meta">Baño & Cocina · Sarrià</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESUPUESTO -->
+<section class="presupuesto" id="presupuesto">
+  <div>
+    <h2 class="pres-title">Presupuesto<br><em>gratis</em><br>en 48h</h2>
+    <p class="pres-desc">Sin compromiso. Visitamos tu espacio o hacemos valoración por fotos, y te enviamos presupuesto detallado en menos de 48 horas.</p>
+    <div class="pres-info">
+      <div class="pres-row">
+        <span class="pres-ico">📍</span>
+        <div class="pres-label"><strong>Zona de actuación</strong>Barcelona y área metropolitana</div>
+      </div>
+      <div class="pres-row">
+        <span class="pres-ico">📞</span>
+        <div class="pres-label"><strong>Teléfono directo</strong>+34 933 000 222</div>
+      </div>
+      <div class="pres-row">
+        <span class="pres-ico">⏱️</span>
+        <div class="pres-label"><strong>Horario</strong>Lunes–Viernes 8:00–19:00 · Sábados 9:00–14:00</div>
+      </div>
+      <div class="pres-row">
+        <span class="pres-ico">🛡️</span>
+        <div class="pres-label"><strong>Garantía</strong>2 años en todos los trabajos ejecutados</div>
+      </div>
+    </div>
+  </div>
+  <form class="form-wrap" id="reformasForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <div class="form-row-2">
+      <div class="fg">
+        <label class="flabel">Nombre</label>
+        <input type="text" name="nombre" class="finput" placeholder="Tu nombre" required/>
+      </div>
+      <div class="fg">
+        <label class="flabel">Teléfono</label>
+        <input type="tel" name="telefono" class="finput" placeholder="+34 600 000 000"/>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="flabel">Email</label>
+      <input type="email" name="email" class="finput" placeholder="tu@email.com" required/>
+    </div>
+    <div class="form-row-2">
+      <div class="fg">
+        <label class="flabel">Tipo de reforma</label>
+        <select name="tipo" class="fselect finput">
+          <option value="" disabled selected>Selecciona</option>
+          <option>Reforma integral de piso</option>
+          <option>Baño</option>
+          <option>Cocina</option>
+          <option>Local comercial</option>
+          <option>Oficina</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="flabel">Metros aproximados</label>
+        <input type="text" name="metros" class="finput" placeholder="Ej: 80m²"/>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="flabel">Descripción del proyecto</label>
+      <textarea name="mensaje" class="ftextarea finput" placeholder="Cuéntanos qué quieres reformar, en qué barrio está y cuándo te gustaría empezar..."></textarea>
+    </div>
+    <input type="text" name="_gotcha" style="display:none"/>
+    <button type="submit" class="fsubmit" id="reformasBtn">Solicitar presupuesto gratuito →</button>
+    <p class="fnote" id="reformasNote">Respuesta garantizada en menos de 48h. Sin compromiso.</p>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-logo">Reformas <span>Nova</span></div>
+  <div class="footer-mid">Av. Diagonal 123, Barcelona · hola@reformasnova.es · +34 933 000 222</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Houzz</a>
+    <a href="#">Privacidad</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="reformasModal" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="modal-box">
+    <div class="modal-ic">🔨</div>
+    <h3 class="modal-t">¡Solicitud <em>recibida!</em></h3>
+    <p class="modal-p">Hemos recibido los datos de tu proyecto. Nuestro equipo técnico se pondrá en contacto contigo en menos de 48 horas para organizar la visita o valoración.</p>
+    <button class="modal-btn" onclick="document.getElementById('reformasModal').classList.remove('active')">Perfecto, gracias</button>
+  </div>
+</div>
+
+<script>
+  const rf = document.getElementById('reformasForm');
+  const rb = document.getElementById('reformasBtn');
+  const rn = document.getElementById('reformasNote');
+  rf.addEventListener('submit', async e => {
+    e.preventDefault();
+    rb.disabled = true; rb.textContent = 'Enviando...';
+    try {
+      const r = await fetch(rf.action, { method:'POST', body: new FormData(rf), headers:{'Accept':'application/json'} });
+      if (r.ok) { rf.reset(); document.getElementById('reformasModal').classList.add('active'); }
+      else { rn.textContent = '⚠️ Error al enviar. Inténtalo de nuevo.'; rn.style.color = '#e07070'; }
+    } catch { rn.textContent = '⚠️ Sin conexión. Inténtalo de nuevo.'; rn.style.color = '#e07070'; }
+    finally { rb.disabled = false; rb.textContent = 'Solicitar presupuesto gratuito →'; }
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(el => { if(el.isIntersecting){ el.target.style.opacity='1'; el.target.style.transform='translateY(0)'; }});
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.srv-card, .proc-step, .proy-card, .test-card').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(18px)';
+    el.style.transition='opacity .55s ease, transform .55s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
